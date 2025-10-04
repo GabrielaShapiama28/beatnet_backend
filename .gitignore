@@ -1,0 +1,39 @@
+# Python
+venv/
+.venv/
+ENV/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+*.log
+
+# Datos y bases locales
+data/
+*.sqlite3
+*.db
+
+# Entornos / secretos
+.env
+.env.*
+.envrc
+
+# Herramientas / IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Tests / caches
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.cache/
+
+# Jupyter
+.ipynb_checkpoints/
