@@ -12,11 +12,7 @@ __pycache__/
 build/
 dist/
 *.log
-
-# Datos y bases locales
-data/
-*.sqlite3
-*.db
+ 
 
 # Entornos / secretos
 .env
