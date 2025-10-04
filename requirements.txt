@@ -1,13 +1,14 @@
 # FastAPI y servidor
 fastapi==0.104.1
 uvicorn[standard]==0.24.0
-pydantic==2.5.0
+pydantic==2.10.4
 
 # Visualización
 graphviz==0.20.1
 
 # Utilidades
 python-multipart==0.0.6
+requests==2.31.0
 
 # Opcional para desarrollo
 pytest==7.4.3
