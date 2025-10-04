@@ -244,7 +244,7 @@ def test_all():
             graph, 
             "outputs/test_full_graph",
             max_nodes=50,          # Limitar nodos
-            min_similarity=0.45     # Solo conexiones fuertes
+            min_similarity=0.5     # Solo conexiones fuertes
         )
         print("          Guardado en outputs/test_full_graph.png")
         
