@@ -28,17 +28,17 @@ class DataService:
                 data = json.load(f)
             
             self.songs = [Song.from_dict(song_data) for song_data in data]
-            print(f"✅ Cargadas {len(self.songs)} canciones desde {self.json_path}")
+            print(f" Cargadas {len(self.songs)} canciones desde {self.json_path}")
             return self.songs
         
         except FileNotFoundError:
-            print(f"❌ Error: No se encontró el archivo {self.json_path}")
+            print(f" Error: No se encontró el archivo {self.json_path}")
             return []
         except json.JSONDecodeError as e:
-            print(f"❌ Error al parsear JSON: {e}")
+            print(f" Error al parsear JSON: {e}")
             return []
         except Exception as e:
-            print(f"❌ Error inesperado: {e}")
+            print(f" Error inesperado: {e}")
             return []
     
     def build_graph(self, min_similarity: float = 0.3, max_songs: Optional[int] = None) -> Graph:
@@ -53,18 +53,18 @@ class DataService:
             Grafo construido
         """
         if not self.songs:
-            print("⚠️  No hay canciones cargadas. Llamando a load_songs()...")
+            print("  No hay canciones cargadas. Llamando a load_songs()...")
             self.load_songs()
         
         songs_to_use = self.songs[:max_songs] if max_songs else self.songs
         
-        print(f"🔨 Construyendo grafo con {len(songs_to_use)} canciones...")
+        print(f" Construyendo grafo con {len(songs_to_use)} canciones...")
         print(f"   Umbral de similitud: {min_similarity}")
         
         self.graph = build_graph_from_similarities(songs_to_use, min_similarity)
         
         stats = self.graph.get_statistics()
-        print(f"✅ Grafo construido:")
+        print(f" Grafo construido:")
         print(f"   - Canciones: {stats['total_songs']}")
         print(f"   - Conexiones: {stats['total_connections']}")
         print(f"   - Grado promedio: {stats['average_degree']}")
@@ -153,7 +153,7 @@ class DataService:
     def export_graph_data(self, output_path: str = "data/graph_export.json"):
         """Exporta datos del grafo a JSON"""
         if not self.graph:
-            print("❌ No hay grafo construido")
+            print(" No hay grafo construido")
             return
         
         export_data = {
@@ -187,7 +187,7 @@ class DataService:
         with open(output_path, 'w', encoding='utf-8') as f:
             json.dump(export_data, f, indent=2, ensure_ascii=False)
         
-        print(f"✅ Grafo exportado a {output_path}")
+        print(f" Grafo exportado a {output_path}")
 
 # import json
 # from models.song import Song
