@@ -1,46 +1,5 @@
-# from fastapi import FastAPI
-# from api.routes import router as api_router
-# from models.graph import SongGraph
-# from services.data_service import load_and_clean_dataset
-# import networkx as nx
-# import matplotlib.pyplot as plt
-
-# def mostrar_grafo(grafo):
-#     G = nx.Graph()
-#     for u in grafo:
-#         G.add_node(u)
-#         for v, w in grafo[u].items():
-#             G.add_edge(u, v, weight=w)
-
-#     pos = nx.spring_layout(G)
-#     plt.figure(figsize=(6,6))
-#     nx.draw(G, pos, with_labels=True, node_color="skyblue", node_size=500)
-#     edge_labels = nx.get_edge_attributes(G, 'weight')
-#     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
-#     plt.show()
-
-# app = FastAPI(
-#     title="BEATNET_B",
-#     description="API de música con Graphviz y recomendaciones",
-#     version="1.0.0"
-# )
-
-# # incluir las rutas
-# #app.include_router(api_router)
- 
-# songs = load_and_clean_dataset("data/dataset.json")
-# graph = SongGraph()
-# for song in songs:
-#     graph.add_song(song)
-# graph.build_edges()
-
-
-# mostrar_grafo(graph)
-
-# para correr: uvicorn main:app --reload
-
 """
-Music Recommendation System - Main Application
+BeatNet System - Main Application
 FastAPI + Algoritmos de Grafos
 """
 from fastapi import FastAPI
@@ -57,7 +16,7 @@ Path("outputs").mkdir(exist_ok=True)
 
 # Inicializar FastAPI
 app = FastAPI(
-    title="🎵 Music Recommendation API",
+    title="BeatNet API",
     description="""
     Sistema de recomendación de música usando algoritmos de grafos.
     
@@ -89,7 +48,7 @@ app.add_middleware(
 )
 
 # Incluir rutas
-app.include_router(router, prefix="/api/v1", tags=["Music Recommendations"])
+app.include_router(router, prefix="/api/v1", tags=["BeatNet Endpoints"])
 
 # Manejador de errores global
 @app.exception_handler(Exception)
@@ -102,7 +61,7 @@ async def global_exception_handler(request, exc):
 # Endpoint de health check
 @app.get("/health")
 async def health_check():
-    return {"status": "healthy", "message": "Music Recommendation API is running"}
+    return {"status": "healthy", "message": "BeatNet API is running"}
 
 # Ejecutar aplicación
 if __name__ == "__main__":
