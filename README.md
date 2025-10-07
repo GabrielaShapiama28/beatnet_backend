@@ -276,7 +276,7 @@ dot -V
 * **Python 3.8+**
 * **Flask** - Framework web
 * **Graphviz** - Visualización de grafos
-* **NetworkX** - Análisis de grafos (opcional)
+* **NetworkX** - Análisis de grafos 
 * **Matplotlib** - Gráficos estadísticos
 
 ---
